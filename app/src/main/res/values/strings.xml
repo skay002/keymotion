@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">KeyMotion</string>
+    <string name="enable_keyboard">Klavye olarak etkinleştir</string>
+    <string name="choose_keyboard">KeyMotion klavyesini seç</string>
+    <string name="preview_label">Canlı önizleme</string>
+    <string name="theme_label">Tema</string>
+    <string name="layout_tr">Türkçe Q</string>
+    <string name="layout_en">English</string>
+    <string name="key_space">Boşluk</string>
+    <string name="key_enter">Enter</string>
+    <string name="key_delete">Sil</string>
+    <string name="key_shift">Shift</string>
+</resources>
