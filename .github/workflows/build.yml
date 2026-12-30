@@ -36,3 +36,16 @@ jobs:
         with:
           name: keymotion-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
+      - name: Build release test APK
+        run: ./gradlew assembleRelease --no-daemon
+      - name: Sign release test APK
+        run: |
+          KEYSTORE_PASSWORD=$(openssl rand -hex 16)
+          "$JAVA_HOME/bin/keytool" -genkeypair -keystore /tmp/keymotion-release-test.keystore -storepass "$KEYSTORE_PASSWORD" -keypass "$KEYSTORE_PASSWORD" -alias keymotion -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=KeyMotion Test" >/dev/null 2>&1
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" sign --ks /tmp/keymotion-release-test.keystore --ks-key-alias keymotion --ks-pass "pass:$KEYSTORE_PASSWORD" --key-pass "pass:$KEYSTORE_PASSWORD" --out app/build/outputs/apk/release/app-release.apk app/build/outputs/apk/release/app-release-unsigned.apk
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify app/build/outputs/apk/release/app-release.apk
+      - name: Upload release test APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: keymotion-release-test-apk
+          path: app/build/outputs/apk/release/app-release.apk
